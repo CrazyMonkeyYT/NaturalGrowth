@@ -1,7 +1,7 @@
 name: NaturalGrowth
 main: thephilosophicat.tv.twitch.NatruralGrowth.NaturalGrowthMain
-version: 1.4
-api-version: '1.20'
+version: 1.5.26
+api-version: '26.3'
 
 commands:
    doPlaceDespawn:

@@ -1,5 +1,6 @@
 package thephilosophicat.tv.twitch.NatruralGrowth;
 import java.util.List;
+import java.util.Locale;
 
 /*
 listens for item despawn events
@@ -30,13 +31,15 @@ public class SapplingListener implements Listener {
 		if (config.getBoolean("doPlaceDespawn")){
 			// DEBUG Bukkit.broadcastMessage(event.getLocation().toString());
 
-			String entityType = event.getEntity().getItemStack().getType().getKey().getKey();
+			//deprecated String entityType = event.getEntity().getItemStack().getType().getKey().getKey();
+			String entityType = event.getEntity().getItemStack().getType().name().toUpperCase(Locale.ROOT);
+			
 			//hendles crop despawns
 			boolean notCrop = true;
 			for(String crop: crops) {
 				//checks if despawning item is a crop
 				String[] seedCrop = crop.toUpperCase().split(":");
-				if (entityType.toUpperCase().contains(seedCrop[0])){
+				if (entityType.contains(seedCrop[0])){
 					notCrop = false;
 					// checks if crop can be placed
 					if(config.getBoolean("doPlaceCrops") && (event.getLocation().getBlock().getBlockData().toString().toUpperCase().contains("FARMLAND")) && event.getLocation().add(0, 1, 0).getBlock().isEmpty()) {
@@ -49,18 +52,18 @@ public class SapplingListener implements Listener {
 				
 				for( String item : itemDrops) {
 					
-					if (entityType.toUpperCase().contains(item.toUpperCase())){
+					if (entityType.contains(item.toUpperCase())){
 						//(to-do add random chance per each sapling )int stackSize = event.getEntity().getItemStack().getAmount();
 						//check if sapling can be placed 
 						
-						if (event.getLocation().getBlock().canPlace(Bukkit.createBlockData(event.getEntity().getItemStack().getType()))) {
+						if (event.getLocation().getBlock().canPlace(Bukkit.createBlockData(event.getEntity().getItemStack().getType())) && event.getLocation().getBlock().isEmpty()) {
 							//place sapling
 							event.getLocation().getBlock().setType(event.getEntity().getItemStack().getType());
 							//check for placing 2x2
 							if (config.getBoolean("do2x2Placement")){
 								for( String i2x2 : items2x2) {
 									//if there are enough in a stack, and if it is an allowed item
-									if (entityType.toUpperCase().contains(i2x2.toUpperCase()) && (event.getEntity().getItemStack().getAmount() >= 4)){
+									if (entityType.contains(i2x2.toUpperCase()) && (event.getEntity().getItemStack().getAmount() >= 4)){
 										//checks if blocks can accommodate a 2x2 placement 
 										Location location = new Location(centerLocation(event.getLocation()).getWorld(), centerLocation(event.getLocation()).getX(), centerLocation(event.getLocation()).getY(), centerLocation(event.getLocation()).getZ());
 										Location location1 = new Location(location.getWorld(), location.getX(), location.getY(), location.getZ()+1);
